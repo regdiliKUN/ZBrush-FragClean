@@ -16,6 +16,9 @@
 - 可以只处理当前子工具，也可以批量处理所有可见子工具
 - 先「检测」看看有几块碎面，不改模型；确认后再「清理」
 
+<!-- GIF 占位 / GIF placeholder：录好后放到 docs/demo.gif，删掉下一行首尾的注释符号即可显示 -->
+<!-- <p align="center"><img src="docs/demo.gif" width="720" alt="demo"></p> -->
+
 > 觉得好用的话，点个 ⭐ Star 支持一下 · If you find it useful, please give it a ⭐ Star!
 
 ## 安装
