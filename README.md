@@ -5,6 +5,12 @@
 在 3D 打印件做布尔运算前，自动检测并删除子工具里与主体分离的细碎小面片。
 一键替代手动流程：独立显示 → 封闭孔洞 → 自动分组 → Ctrl+Shift 点选主体 → 删除隐藏。
 
+![清理当前后，左侧碎块消失，主体保留 / Clean Current removes the loose sphere on the left and keeps the main body.](docs/media/FragClean.gif)
+
+16 秒实录 · FragClean v1.0.0 · ZBrush 2025.0.1 · [示例模型](test/frag_test.obj)
+
+[MP4](docs/media/FragClean.mp4) · [中文字幕](docs/media/FragClean.zh-CN.srt) · [English subtitles](docs/media/FragClean.en.srt)
+
 - 支持 **ZBrush 2022.0.5** 和 **ZBrush 2025.0.1**（实测通过；2023 / 2024 按 2025 版安装，未实测）
 - **中文版**（Z插件 → 碎面清理）和 **英文版**（ZPlugin → FragClean），功能完全一样
 - 可以只处理当前子工具，也可以批量处理所有可见子工具
@@ -48,6 +54,8 @@ python generate_plugin.py
 ## English
 
 **FragClean** finds and deletes small loose pieces that are not connected to the main body of a ZBrush SubTool — a quick check before Boolean operations on 3D-print parts. It works on the selected SubTool or on every visible SubTool, and comes in English and Chinese versions.
+
+[Watch the 16-second demo (MP4)](docs/media/FragClean.mp4) · [English subtitles](docs/media/FragClean.en.srt)
 
 Install: run `install.bat`, choose **2 = English**, then in ZBrush press **Ctrl+Shift+L** and load `ZStartup\ZPlugs64\FragClean.txt` once. The buttons are in **ZPlugin > FragClean**. See [USER_GUIDE_EN.md](USER_GUIDE_EN.md).
 

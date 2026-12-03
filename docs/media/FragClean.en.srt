@@ -1,0 +1,15 @@
+﻿1
+00:00:00,000 --> 00:00:04,000
+The small sphere on the left is disconnected.
+
+2
+00:00:04,000 --> 00:00:07,000
+Click Clean Current in the FragClean panel.
+
+3
+00:00:07,000 --> 00:00:11,500
+FragClean reports 3 pieces removed and 1 kept.
+
+4
+00:00:11,500 --> 00:00:16,000
+The loose sphere is gone. The main body remains.
