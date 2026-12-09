@@ -66,4 +66,4 @@ Tested on ZBrush 2022.0.5 and 2025.0.1.
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE)
