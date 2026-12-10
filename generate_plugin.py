@@ -5,7 +5,7 @@
 ZScript 编译器会丢掉非 ASCII 字面量，所以 .txt 必须是纯 ASCII，
 中文提示在运行时用 [StrFromAsc, UTF-8字节] 拼出来。改文字就改下面的 TEXT 字典
 （每项 = (English, 中文)），然后运行:  python generate_plugin.py
-输出: build/zh/{2025,2022}/FragClean.txt  和  build/en/{2025,2022}/FragClean.txt
+输出: build/{zh,en,ja}/{2025,2022}/FragClean.txt（日文在 JA 字典）
 两个语言文件同名，安装哪个就用哪个（install.bat 会让你选）。
 注意 ZScript 字符串上限 255 字节，中文每字 3 字节，一条提示别超过约 70 个汉字。
 """
@@ -102,6 +102,56 @@ TEXT = {
 }
 
 
+# ---------------------------------------------------------------- 日本語（キーは TEXT と同じ）
+JA = {
+    "L_PAL":    "破片クリーン",
+    "L_DET1":   "現在を検出",
+    "L_DETA":   "表示中を全検出",
+    "L_CLN1":   "現在をクリーン",
+    "L_CLNA":   "表示中を全クリーン",
+    "L_HOLE":   "先に穴を閉じる",
+    "L_KEEP":   "保持率%",
+    "T_DET1":   "現在のサブツールに本体から離れた破片がいくつあるかだけを調べます。モデルは変更しません。",
+    "T_DETA":   "表示中のサブツールを順に調べ、最後にまとめて報告します。モデルは変更しません。",
+    "T_CLN1":   "現在のサブツールで最大の連結部分（と保持率以上の部分）を残し、他の破片を削除。名前・位置・フォルダは不変。",
+    "T_CLNA":   "表示中の全サブツールをクリーンします。先に ZTL を保存してください。",
+    "T_HOLE":   "クリーン前に Close Holes（穴を閉じる）を実行します。手作業の手順と同じです。",
+    "T_KEEP":   "面数が最大部分のこの割合以上の部分も残します（両目など意図的に離れた部品）。100 = 最大部分だけ。",
+    "M_EDIT":   "先に Edit モード（T キー）にしてから実行してください。",
+    "M_MISS":   "次の ZBrush ボタンが見つからないため実行できません：",
+    "M_SDIV":   "サブディビジョンレベルがあるためスキップ",
+    "M_SDV1":   "現在のサブツールにサブディビジョンレベルがあります：",
+    "M_SDV2":   "次のサブツールにサブディビジョンレベルがあります：",
+    "M_SDV3":   "先に解除してください（Geometry → Del Lower / Del Higher）。",
+    "M_SDV4":   "これらはスキップされます。他のサブツールを続けて処理しますか？",
+    "M_FAIL":   "分割に失敗したためスキップ",
+    "M_IMPF":   "書き戻し失敗：結果はすぐ下のサブツールに残っています。手動で確認してください",
+    "M_CLEAN":  "破片なし",
+    "M_FRAG":   " 個の分離した破片",
+    "M_DEL":    "削除した破片 ",
+    "M_KEPT":   " 個、残した部分 ",
+    "M_FACES":  "、面数 ",
+    "M_SUM1":   "検出完了。調べたサブツール ",
+    "M_SUM2":   " 個、うち破片あり ",
+    "M_SUM3":   " 個。",
+    "M_SUMC1":  "クリーン完了。処理したサブツール ",
+    "M_SUMC2":  " 個、削除した破片 ",
+    "M_SUMC3":  " 個。Ctrl+Z で元に戻せます。",
+    "M_MORE":   "「OK」を押すとサブツールごとの明細を表示します。",
+    "M_ASK":    "表示中の全サブツールから分離した破片を削除します。先に ZTL を保存してください。続けますか？",
+    "M_OK":     "OK",
+    "M_YES":    "続ける",
+    "M_NO":     "キャンセル",
+    "M_ABORT":  "確認がキャンセルされたので停止しました（もう一度実行し「常に OK（Always OK）」を選んでください）",
+    "M_FIRST1": "初回は「元に戻せない操作です」という確認が出ます：",
+    "M_FIRST2": "毎回「常に OK（Always OK）」を選んでください（ZBrush を再起動するまで有効）。",
+    "M_FIRST3": "「メッシュに複数のパーツがありません」と出たら、クリックして閉じてください。",
+    "M_PROG":   "破片を確認中 ",
+    "M_ONE":    "現在のサブツール：",
+}
+assert set(JA) == set(TEXT), set(JA) ^ set(TEXT)
+
+
 def strmerge_chain(var, text):
     """把中文 text 变成若干行 [VarSet,var,[StrMerge,...]]，每个 StrMerge 不超过 10 个参数。"""
     bs = list(text.encode("utf-8"))
@@ -126,6 +176,8 @@ def strmerge_chain(var, text):
 def text_lines(var, lang):
     """Lines that set var to its text in the given language."""
     en, zh = TEXT[var]
+    if lang == "ja":
+        return strmerge_chain(var, JA[var]) if not JA[var].isascii() else ['[VarSet,%s,"%s"]' % (var, JA[var])]
     if lang == "en":
         assert '"' not in en and len(en.encode()) < 250, var
         en.encode("ascii")
@@ -625,7 +677,7 @@ BODY = r'''
 
 
 def main():
-    for lang in ("zh", "en"):
+    for lang in ("zh", "en", "ja"):
         for ver in ("2025", "2022"):
             d = os.path.join(HERE, "build", lang, ver)
             os.makedirs(d, exist_ok=True)

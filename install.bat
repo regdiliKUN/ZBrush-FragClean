@@ -4,7 +4,7 @@ setlocal
 rem FragClean installer: copies the plugin source into ZStartup\ZPlugs64.
 rem Then in ZBrush: ZScript > Load (Ctrl+Shift+L) > ZStartup\ZPlugs64\FragClean.txt once.
 rem Usage: install.bat                                  (asks for language, default folders)
-rem        install.bat zh|en "X:\path\ZBrush 2025" 2025 (language, custom folder, version)
+rem        install.bat zh|en|ja "X:\path\ZBrush 2025" 2025 (language, custom folder, version)
 
 set "HERE=%~dp0"
 rem temp folder for the OBJ round trip (ZScript cannot create folders)
@@ -12,14 +12,15 @@ if not exist "C:\Users\Public\Documents\ZBFragClean" mkdir "C:\Users\Public\Docu
 
 set "LANG=%~1"
 if "%LANG%"=="" (
-  echo 请选择插件语言 / Choose the plugin language:
+  echo 请选择插件语言 / Choose the plugin language / 言語を選択:
   echo   1 = 中文 ^(Z插件 -^> 碎面清理^)
   echo   2 = English ^(ZPlugin -^> FragClean^)
-  choice /c 12 /n /m "1 / 2 : "
-  if errorlevel 2 (set "LANG=en") else (set "LANG=zh")
+  echo   3 = 日本語 ^(Zプラグイン -^> 破片クリーン^)
+  choice /c 123 /n /m "1 / 2 / 3 : "
+  if errorlevel 3 (set "LANG=ja") else if errorlevel 2 (set "LANG=en") else (set "LANG=zh")
 )
-if /i not "%LANG%"=="zh" if /i not "%LANG%"=="en" (
-  echo Unknown language "%LANG%". Use zh or en.
+if /i not "%LANG%"=="zh" if /i not "%LANG%"=="en" if /i not "%LANG%"=="ja" (
+  echo Unknown language "%LANG%". Use zh, en or ja.
   goto done
 )
 
@@ -72,4 +73,5 @@ goto :eof
 echo.
 echo 完成。打开 ZBrush，按 Ctrl+Shift+L 加载 ZStartup\ZPlugs64\FragClean.txt 一次。
 echo Done. In ZBrush press Ctrl+Shift+L and load ZStartup\ZPlugs64\FragClean.txt once.
+echo 完了。ZBrush で Ctrl+Shift+L を押し、ZStartup\ZPlugs64\FragClean.txt を一度読み込んでください。
 pause

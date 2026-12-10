@@ -14,7 +14,7 @@
 [MP4](docs/media/FragClean.mp4) · [中文字幕](docs/media/FragClean.zh-CN.srt) · [English subtitles](docs/media/FragClean.en.srt)
 
 - 支持 **ZBrush 2022.0.5** 和 **ZBrush 2025.0.1**（实测通过；2023 / 2024 按 2025 版安装，未实测）
-- **中文版**（Z插件 → 碎面清理）和 **英文版**（ZPlugin → FragClean），功能完全一样
+- **中文版**（Z插件 → 碎面清理）、**英文版**（ZPlugin → FragClean）和 **日文版**（Zプラグイン → 破片クリーン，v1.0.1 新增），功能完全一样
 - 可以只处理当前子工具，也可以批量处理所有可见子工具
 - 先「检测」看看有几块碎面，不改模型；确认后再「清理」
 
@@ -26,7 +26,7 @@
 ## 安装
 
 1. 下载并解压（GitHub 页面右上 **Code → Download ZIP**，或在 Releases 里下载）。
-2. 双击 `install.bat`，选 **1 = 中文** 或 **2 = English**。
+2. 双击 `install.bat`，选 **1 = 中文**、**2 = English** 或 **3 = 日本語**。
    找不到 ZBrush 时，把 ZBrush 的安装文件夹拖进窗口按回车即可。
 3. 打开 ZBrush，按 **Ctrl+Shift+L**，选 `ZStartup\ZPlugs64\FragClean.txt` 加载一次。以后每次启动都会自动加载。
 4. 在左侧 **Z插件 → 碎面清理** 里使用。
@@ -52,13 +52,13 @@
 python generate_plugin.py
 ```
 
-生成 `build/{zh,en}/{2025,2022}/FragClean.txt`。`test/` 里有测试用的 OBJ 模型。
+生成 `build/{zh,en,ja}/{2025,2022}/FragClean.txt`。`test/` 里有测试用的 OBJ 模型。
 
 ---
 
 ## English
 
-**FragClean** finds and deletes small loose pieces that are not connected to the main body of a ZBrush SubTool — a quick check before Boolean operations on 3D-print parts. It works on the selected SubTool or on every visible SubTool, and comes in English and Chinese versions.
+**FragClean** finds and deletes small loose pieces that are not connected to the main body of a ZBrush SubTool — a quick check before Boolean operations on 3D-print parts. It works on the selected SubTool or on every visible SubTool, and comes in English, Chinese and Japanese versions.
 
 [Watch the 16-second demo (MP4)](docs/media/FragClean.mp4) · [English subtitles](docs/media/FragClean.en.srt)
 
