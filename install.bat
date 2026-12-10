@@ -1,5 +1,12 @@
 @echo off
 chcp 65001 >nul
+rem Re-run in a fresh cmd that reads this file as UTF-8 from the start; switching the code page
+rem mid-file makes cmd lose its place after printing non-ASCII text (stray "is not recognized" errors).
+if not "%ZB_UTF8_RUN%"=="1" (
+  set "ZB_UTF8_RUN=1"
+  cmd /d /c call "%~f0" %*
+  exit /b
+)
 setlocal
 rem FragClean installer: copies the plugin source into ZStartup\ZPlugs64.
 rem Then in ZBrush: ZScript > Load (Ctrl+Shift+L) > ZStartup\ZPlugs64\FragClean.txt once.
@@ -74,4 +81,4 @@ echo.
 echo 完成。打开 ZBrush，按 Ctrl+Shift+L 加载 ZStartup\ZPlugs64\FragClean.txt 一次。
 echo Done. In ZBrush press Ctrl+Shift+L and load ZStartup\ZPlugs64\FragClean.txt once.
 echo 完了。ZBrush で Ctrl+Shift+L を押し、ZStartup\ZPlugs64\FragClean.txt を一度読み込んでください。
-pause
+if "%~1"=="" pause
